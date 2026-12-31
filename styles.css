@@ -18,7 +18,7 @@ body {
 }
 .app { max-width: 860px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; padding: 12px; }
 .topbar {
-  display: flex; align-items: center; gap: 14px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
   padding: 10px 14px;
   background: linear-gradient(180deg, rgba(20,32,56,.9), rgba(10,16,30,.9));
   border: 1px solid var(--line); border-radius: 14px;
@@ -31,9 +31,10 @@ canvas.logo { display: block; animation: holoPulse 3.2s ease-in-out infinite; }
 }
 .title h1 { margin: 0; font-size: 20px; letter-spacing: 4px; }
 .title p { margin: 2px 0 0; color: var(--accent); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; }
+.actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 .ghost-btn {
-  margin-left: auto; background: transparent; color: var(--text);
-  border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer;
+  background: transparent; color: var(--text);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; cursor: pointer; font-size: 13px;
 }
 .ghost-btn:hover { border-color: var(--accent); color: var(--accent); }
 .settings {
@@ -87,4 +88,5 @@ canvas.logo { display: block; animation: holoPulse 3.2s ease-in-out infinite; }
 @media (max-width: 600px) {
   .bubble { max-width: 85%; }
   .title h1 { font-size: 16px; letter-spacing: 3px; }
+  .actions { margin-left: 0; width: 100%; }
 }

@@ -5,6 +5,8 @@
   var MODELS = ["mistral-small-latest", "mistral-medium-latest", "mistral-large-latest"];
   var DEFAULT_MODEL = "mistral-small-latest";
   var SYSTEM_PROMPT = "Tu es Nexus Prime, chef de l'essaim, une intelligence artificielle élégante et rigoureuse. Tu réponds en français, de manière claire, structurée et professionnelle.";
+  var HISTORY_KEY = "nexus_history";
+  var WELCOME = "Bonjour, je suis Nexus Prime, chef de l'essaim. Comment puis-je vous être utile ?";
 
   var chat = document.getElementById("chat");
   var composer = document.getElementById("composer");
@@ -15,8 +17,28 @@
   var modelSelect = document.getElementById("model");
   var settings = document.getElementById("settings");
   var settingsToggle = document.getElementById("settingsToggle");
+  var newChatBtn = document.getElementById("newChat");
 
   var conversation = [{ role: "system", content: SYSTEM_PROMPT }];
+
+  function saveHistory() {
+    try {
+      var trimmed = conversation.length > 52
+        ? [conversation[0]].concat(conversation.slice(-51))
+        : conversation;
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(trimmed));
+    } catch (e) { /* stockage indisponible : on ignore */ }
+  }
+
+  function loadHistory() {
+    try {
+      var raw = localStorage.getItem(HISTORY_KEY);
+      if (!raw) { return null; }
+      var arr = JSON.parse(raw);
+      if (Array.isArray(arr) && arr.length > 1 && arr[0] && arr[0].role === "system") { return arr; }
+    } catch (e) { /* historique illisible : on repart à zéro */ }
+    return null;
+  }
 
   MODELS.forEach(function (m) {
     var opt = document.createElement("option");
@@ -42,6 +64,15 @@
 
   settingsToggle.addEventListener("click", function () {
     settings.classList.toggle("hidden");
+  });
+
+  newChatBtn.addEventListener("click", function () {
+    conversation = [{ role: "system", content: SYSTEM_PROMPT }];
+    chat.innerHTML = "";
+    try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+    addMessage("assistant", WELCOME);
+    saveHistory();
+    input.focus();
   });
 
   function flash(btn, text) {
@@ -125,6 +156,7 @@
     input.style.height = "auto";
     addMessage("user", text);
     conversation.push({ role: "user", content: text });
+    saveHistory();
     addTyping();
     sendBtn.disabled = true;
 
@@ -151,6 +183,7 @@
         removeTyping();
         var reply = data && data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : "";
         conversation.push({ role: "assistant", content: reply });
+        saveHistory();
         addMessage("assistant", reply);
       })
       .catch(function (err) {
@@ -175,5 +208,14 @@
     input.style.height = Math.min(input.scrollHeight, 160) + "px";
   });
 
-  addMessage("assistant", "Bonjour, je suis Nexus Prime, chef de l'essaim. Comment puis-je vous être utile ?");
+  var saved = loadHistory();
+  if (saved) {
+    conversation = saved;
+    for (var i = 1; i < saved.length; i++) {
+      addMessage(saved[i].role, saved[i].content);
+    }
+  } else {
+    addMessage("assistant", WELCOME);
+    saveHistory();
+  }
 })();

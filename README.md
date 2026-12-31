@@ -9,6 +9,10 @@ Assistant conversationnel statique fonctionnant directement dans le navigateur, 
 3. Choisissez le modèle souhaité.
 4. Rédigez votre message dans la zone de saisie et validez avec « Envoyer » ou la touche Entrée.
 
+## Historique des conversations
+
+La conversation est enregistrée dans le navigateur (localStorage) et restaurée automatiquement à la réouverture de la page. Le bouton « Nouvelle conversation » réinitialise l'historique. Les 50 derniers messages sont conservés.
+
 ## Visage holographique
 
 L'en-tête affiche un visage en maillage filaire animé, généré par un script Python. Voir la section « Regénérer le visage holographique » ci-dessous.
@@ -21,13 +25,13 @@ L'application est alors disponible à l'adresse : https://reiden2104-maker.githu
 
 ## Confidentialité
 
-La clé API est stockée uniquement dans le stockage local du navigateur (localStorage). Elle n'est jamais écrite dans le code ni publiée dans ce dépôt.
+La clé API et l'historique des conversations sont stockés uniquement dans le stockage local du navigateur. Ils ne sont jamais écrits dans le code ni publiés dans ce dépôt.
 
 ## Structure du projet
 
 - index.html : structure de la page
 - styles.css : mise en forme
-- app.js : logique de conversation et appel à l'API Mistral
+- app.js : logique de conversation, appel à l'API Mistral et historique local
 - hologram.js : animation du visage holographique dans l'en-tête
 - assets/hologram.json : maillage 3D du visage (généré par Python)
 - assets/avatar.svg : logo statique et avatar des messages (généré par Python)
