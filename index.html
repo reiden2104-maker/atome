@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nexus Prime — Chef de l'essaim</title>
+<title>Néa — Compagne holographique</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="icon" type="image/svg+xml" href="assets/avatar.svg">
 </head>
 <body>
 <div class="app">
   <header class="topbar">
-    <canvas id="holoCanvas" class="logo" width="52" height="52"></canvas>
+    <canvas id="holoCanvas" class="logo" width="44" height="44"></canvas>
     <div class="title">
-      <h1>NEXUS PRIME</h1>
-      <p>Chef de l'essaim</p>
+      <h1>NÉA</h1>
+      <p>Compagne holographique</p>
     </div>
     <div class="actions">
       <button id="newChat" class="ghost-btn" type="button">Nouvelle conversation</button>
@@ -22,8 +22,8 @@
   </header>
   <section class="stage">
     <div class="cam-frame">
-      <canvas id="holoBig"></canvas>
-      <div class="cam-hud"><span class="rec-dot"></span>NEXUS PRIME · HOLO-CAM</div>
+      <img id="holoBig" alt="Néa">
+      <div class="cam-hud"><span class="rec-dot"></span>NÉA · HOLO-CAM</div>
     </div>
   </section>
   <section id="settings" class="settings hidden">
@@ -40,7 +40,7 @@
       <select id="model"></select>
     </div>
     <div class="field">
-      <label for="voiceToggle">Voix de Nexus Prime</label>
+      <label for="voiceToggle">Voix de Néa</label>
       <div class="check-row">
         <input id="voiceToggle" type="checkbox">
         <span>Lecture vocale des réponses (synthèse vocale du navigateur, en français)</span>
@@ -49,10 +49,11 @@
   </section>
   <main id="chat" class="chat"></main>
   <form id="composer" class="composer">
-    <textarea id="input" rows="1" placeholder="Écrivez votre message à Nexus Prime..."></textarea>
+    <textarea id="input" rows="1" placeholder="Écris à Néa..."></textarea>
     <button id="send" type="submit">Envoyer</button>
   </form>
 </div>
+<script src="assets/face.js"></script>
 <script src="hologram.js"></script>
 <script src="app.js"></script>
 </body>

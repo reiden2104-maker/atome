@@ -4,9 +4,9 @@
   var API_URL = "https://api.mistral.ai/v1/chat/completions";
   var MODELS = ["mistral-small-latest", "mistral-medium-latest", "mistral-large-latest"];
   var DEFAULT_MODEL = "mistral-small-latest";
-  var SYSTEM_PROMPT = "Tu es Nexus Prime, chef de l'essaim, une intelligence artificielle élégante et rigoureuse. Tu réponds en français, de manière claire, structurée et professionnelle.";
-  var HISTORY_KEY = "nexus_history";
-  var WELCOME = "Bonjour, je suis Nexus Prime, chef de l'essaim. Comment puis-je vous être utile ?";
+  var SYSTEM_PROMPT = "Tu es Néa, une compagne holographique bienveillante, élégante et rigoureuse. Tu réponds en français, de manière claire, chaleureuse et structurée.";
+  var HISTORY_KEY = "nea_history";
+  var WELCOME = "Bonjour, je suis Néa. Parlons ensemble, je t'écoute.";
 
   var chat = document.getElementById("chat");
   var composer = document.getElementById("composer");
@@ -59,26 +59,26 @@
     var opt = document.createElement("option");
     opt.value = m;
     opt.textContent = m;
-    if (m === (localStorage.getItem("nexus_model") || DEFAULT_MODEL)) { opt.selected = true; }
+    if (m === (localStorage.getItem("nea_model") || DEFAULT_MODEL)) { opt.selected = true; }
     modelSelect.appendChild(opt);
   });
 
   modelSelect.addEventListener("change", function () {
-    localStorage.setItem("nexus_model", modelSelect.value);
+    localStorage.setItem("nea_model", modelSelect.value);
   });
 
-  apiKeyInput.value = localStorage.getItem("nexus_api_key") || "";
-  voiceToggle.checked = localStorage.getItem("nexus_voice") === "1";
+  apiKeyInput.value = localStorage.getItem("nea_api_key") || localStorage.getItem("nexus_api_key") || "";
+  voiceToggle.checked = localStorage.getItem("nea_voice") === "1" || localStorage.getItem("nexus_voice") === "1";
 
   voiceToggle.addEventListener("change", function () {
-    localStorage.setItem("nexus_voice", voiceToggle.checked ? "1" : "0");
+    localStorage.setItem("nea_voice", voiceToggle.checked ? "1" : "0");
     if (!voiceToggle.checked && "speechSynthesis" in window) { speechSynthesis.cancel(); window.NEXUS_HOLO_SPEAK = 0; }
   });
 
   saveKeyBtn.addEventListener("click", function () {
     var k = apiKeyInput.value.trim();
     if (k) {
-      localStorage.setItem("nexus_api_key", k);
+      localStorage.setItem("nea_api_key", k);
       flash(saveKeyBtn, "Clé enregistrée");
     }
   });
@@ -125,7 +125,7 @@
     var avatar = document.createElement("img");
     avatar.className = "avatar";
     avatar.src = "assets/avatar.svg";
-    avatar.alt = role === "assistant" ? "Nexus Prime" : "Vous";
+    avatar.alt = role === "assistant" ? "Néa" : "Vous";
     if (role === "user") { avatar.classList.add("user-avatar"); avatar.removeAttribute("src"); avatar.textContent = "N"; }
     var bubble = document.createElement("div");
     bubble.className = "bubble";
@@ -170,9 +170,9 @@
     e.preventDefault();
     var text = input.value.trim();
     if (!text) { return; }
-    var key = apiKeyInput.value.trim() || localStorage.getItem("nexus_api_key") || "";
+    var key = apiKeyInput.value.trim() || localStorage.getItem("nea_api_key") || localStorage.getItem("nexus_api_key") || "";
     if (!key) {
-      showError("Veuillez d'abord enregistrer votre clé API Mistral dans les réglages.");
+      showError("Enregistre d'abord ta clé API Mistral dans les réglages.");
       settings.classList.remove("hidden");
       apiKeyInput.focus();
       return;

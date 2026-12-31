@@ -1,43 +1,42 @@
-# Nexus Prime — Chef de l'essaim
+# Néa — Compagne holographique
 
-Assistant conversationnel minimaliste fonctionnant directement dans le navigateur, alimenté par l'API Mistral, avec une tête 3D holographique générée par Python et lecture vocale facultative des réponses.
+Compagne virtuelle minimaliste fonctionnant directement dans le navigateur, alimentée par l'API Mistral. Son visage holographique s'anime pendant qu'elle réfléchit et parle (synthèse vocale du navigateur).
 
 ## Utilisation
 
 1. Ouvrez la page publiée via GitHub Pages.
 2. Cliquez sur « Réglages », saisissez votre clé API Mistral, puis « Enregistrer ».
 3. Choisissez le modèle souhaité.
-4. (Optionnel) Cochez « Voix de Nexus Prime » pour entendre les réponses.
-5. Rédigez votre message et validez avec « Envoyer » ou la touche Entrée.
+4. (Optionnel) Cochez « Voix de Néa » pour l'entendre parler.
+5. Écrivez votre message et validez avec « Envoyer » ou la touche Entrée.
 
-## Tête 3D parlante
+## Visage animé et parlant
 
-La tête affichée est un maillage 3D généré par Python, rendu en surface ombrée avec des arêtes lumineuses. Elle tourne lentement, cligne des yeux, s'illumine pendant les réponses du modèle, et sa mâchoire s'anime pendant la lecture vocale (synthèse vocale du navigateur, en français).
+Le portrait de Néa s'affiche dans un cadre façon caméra : il s'illumine pendant que le modèle réfléchit, puis pulse doucement pendant la lecture vocale de la réponse. Un petit logo filaire 3D animé (généré par Python) tourne dans l'en-tête.
 
 ## Historique des conversations
 
 La conversation est enregistrée dans le navigateur (localStorage) et restaurée à la réouverture de la page. Le bouton « Nouvelle conversation » la réinitialise. Les 50 derniers messages sont conservés.
 
-## Activer GitHub Pages
+## Hébergement
 
-Dans les réglages du dépôt : « Pages » → « Deploy from a branch » → branche « main » → dossier « / (root) » → « Save ».
-
-L'application est alors disponible à l'adresse : https://reiden2104-maker.github.io/atome/
+Site statique hébergé gratuitement par GitHub Pages : https://reiden2104-maker.github.io/atome/ (dépôt public requis, branche « main », dossier racine).
 
 ## Confidentialité
 
-La clé API et l'historique des conversations sont stockés uniquement dans le stockage local du navigateur. Ils ne sont jamais écrits dans le code ni publiés dans ce dépôt.
+La clé API et l'historique sont stockés uniquement dans le navigateur. Rien n'est publié dans le dépôt.
 
 ## Structure du projet
 
 - index.html : structure de la page
-- styles.css : mise en forme minimaliste
+- styles.css : mise en forme minimaliste et animations du visage
 - app.js : conversation, appel à l'API Mistral, historique local, synthèse vocale
-- hologram.js : rendu de la tête 3D (logo filaire + grande tête pleine parlante)
-- assets/hologram.json : maillage 3D du visage avec triangles (généré par Python)
-- assets/avatar.svg : logo statique et avatar des messages (généré par Python)
-- tools/hologram.py : script Python générateur du maillage
+- hologram.js : logo filaire animé et réactions du portrait (réflexion / parole)
+- assets/face.js : portrait de Néa intégré en base64
+- assets/hologram.json : maillage 3D du logo (généré par Python)
+- assets/avatar.svg : avatar des messages (généré par Python)
+- tools/hologram.py : script Python générateur du maillage du logo
 
-## Regénérer la tête 3D
+## Regénérer le logo 3D
 
-Exécutez `python tools/hologram.py` (NumPy et matplotlib requis). Le script produit `assets/hologram.json` (points, arêtes, triangles et yeux) et `assets/avatar.svg` (logo statique).
+Exécutez `python tools/hologram.py` (NumPy et matplotlib requis) pour régénérer `assets/hologram.json` et `assets/avatar.svg`.
