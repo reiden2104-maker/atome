@@ -18,6 +18,7 @@
   var settings = document.getElementById("settings");
   var settingsToggle = document.getElementById("settingsToggle");
   var newChatBtn = document.getElementById("newChat");
+  var voiceToggle = document.getElementById("voiceToggle");
 
   var conversation = [{ role: "system", content: SYSTEM_PROMPT }];
 
@@ -40,6 +41,20 @@
     return null;
   }
 
+  function speak(text) {
+    if (!voiceToggle.checked || !("speechSynthesis" in window)) { return; }
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "fr-FR";
+      u.rate = 1.0;
+      u.onstart = function () { window.NEXUS_HOLO_SPEAK = 1; };
+      u.onend = function () { window.NEXUS_HOLO_SPEAK = 0; };
+      u.onerror = function () { window.NEXUS_HOLO_SPEAK = 0; };
+      speechSynthesis.speak(u);
+    } catch (e) { }
+  }
+
   MODELS.forEach(function (m) {
     var opt = document.createElement("option");
     opt.value = m;
@@ -53,6 +68,12 @@
   });
 
   apiKeyInput.value = localStorage.getItem("nexus_api_key") || "";
+  voiceToggle.checked = localStorage.getItem("nexus_voice") === "1";
+
+  voiceToggle.addEventListener("change", function () {
+    localStorage.setItem("nexus_voice", voiceToggle.checked ? "1" : "0");
+    if (!voiceToggle.checked && "speechSynthesis" in window) { speechSynthesis.cancel(); window.NEXUS_HOLO_SPEAK = 0; }
+  });
 
   saveKeyBtn.addEventListener("click", function () {
     var k = apiKeyInput.value.trim();
@@ -70,6 +91,8 @@
     conversation = [{ role: "system", content: SYSTEM_PROMPT }];
     chat.innerHTML = "";
     try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+    if ("speechSynthesis" in window) { speechSynthesis.cancel(); }
+    window.NEXUS_HOLO_SPEAK = 0;
     addMessage("assistant", WELCOME);
     saveHistory();
     window.NEXUS_HOLO_ACTIVITY = 1;
@@ -154,6 +177,8 @@
       apiKeyInput.focus();
       return;
     }
+    if ("speechSynthesis" in window) { speechSynthesis.cancel(); }
+    window.NEXUS_HOLO_SPEAK = 0;
     input.value = "";
     input.style.height = "auto";
     addMessage("user", text);
@@ -188,6 +213,7 @@
         conversation.push({ role: "assistant", content: reply });
         saveHistory();
         addMessage("assistant", reply);
+        speak(reply);
       })
       .catch(function (err) {
         removeTyping();

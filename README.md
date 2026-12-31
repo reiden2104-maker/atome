@@ -1,21 +1,22 @@
 # Nexus Prime — Chef de l'essaim
 
-Assistant conversationnel statique fonctionnant directement dans le navigateur, alimenté par l'API Mistral. Aucun serveur requis : la page convient aussi bien à un ordinateur qu'à un téléphone.
+Assistant conversationnel minimaliste fonctionnant directement dans le navigateur, alimenté par l'API Mistral, avec une tête 3D holographique générée par Python et lecture vocale facultative des réponses.
 
 ## Utilisation
 
 1. Ouvrez la page publiée via GitHub Pages.
 2. Cliquez sur « Réglages », saisissez votre clé API Mistral, puis « Enregistrer ».
 3. Choisissez le modèle souhaité.
-4. Rédigez votre message dans la zone de saisie et validez avec « Envoyer » ou la touche Entrée.
+4. (Optionnel) Cochez « Voix de Nexus Prime » pour entendre les réponses.
+5. Rédigez votre message et validez avec « Envoyer » ou la touche Entrée.
 
-## Holo-cam
+## Tête 3D parlante
 
-Une grande tête holographique en maillage filaire, générée par Python, est affichée dans un cadre façon caméra. Elle tourne lentement au repos, cligne des yeux, et s'illumine en tournant plus vite pendant que le modèle génère sa réponse.
+La tête affichée est un maillage 3D généré par Python, rendu en surface ombrée avec des arêtes lumineuses. Elle tourne lentement, cligne des yeux, s'illumine pendant les réponses du modèle, et sa mâchoire s'anime pendant la lecture vocale (synthèse vocale du navigateur, en français).
 
 ## Historique des conversations
 
-La conversation est enregistrée dans le navigateur (localStorage) et restaurée automatiquement à la réouverture de la page. Le bouton « Nouvelle conversation » réinitialise l'historique. Les 50 derniers messages sont conservés.
+La conversation est enregistrée dans le navigateur (localStorage) et restaurée à la réouverture de la page. Le bouton « Nouvelle conversation » la réinitialise. Les 50 derniers messages sont conservés.
 
 ## Activer GitHub Pages
 
@@ -30,13 +31,13 @@ La clé API et l'historique des conversations sont stockés uniquement dans le s
 ## Structure du projet
 
 - index.html : structure de la page
-- styles.css : mise en forme (dont le cadre holo-cam)
-- app.js : logique de conversation, appel à l'API Mistral, historique local et réaction de la holo-cam
-- hologram.js : animation du visage holographique (petit logo et grande holo-cam)
-- assets/hologram.json : maillage 3D du visage (généré par Python)
+- styles.css : mise en forme minimaliste
+- app.js : conversation, appel à l'API Mistral, historique local, synthèse vocale
+- hologram.js : rendu de la tête 3D (logo filaire + grande tête pleine parlante)
+- assets/hologram.json : maillage 3D du visage avec triangles (généré par Python)
 - assets/avatar.svg : logo statique et avatar des messages (généré par Python)
 - tools/hologram.py : script Python générateur du maillage
 
-## Regénérer le visage holographique
+## Regénérer la tête 3D
 
-Le maillage filaire du visage est généré par un script Python : exécutez `python tools/hologram.py` (NumPy et matplotlib requis). Le script produit `assets/hologram.json` (maillage animé) et `assets/avatar.svg` (logo statique).
+Exécutez `python tools/hologram.py` (NumPy et matplotlib requis). Le script produit `assets/hologram.json` (points, arêtes, triangles et yeux) et `assets/avatar.svg` (logo statique).

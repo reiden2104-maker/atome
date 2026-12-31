@@ -78,15 +78,30 @@ def rotate_y(pts, theta):
     return np.array([(x * c + z * s, y, -x * s + z * c) for x, y, z in pts])
 
 
+def build_triangles():
+    tris = []
+    for j in range(NV - 1):
+        for i in range(NU):
+            a = j * NU + i
+            b = j * NU + (i + 1) % NU
+            c = a + NU
+            d = b + NU
+            tris.append([a, b, c])
+            tris.append([b, d, c])
+    return tris
+
+
 def write_json(pts):
     eyes = [surface_point(-0.30, 0.10), surface_point(0.30, 0.10)]
+    rounded = [[round(float(x), 4), round(float(y), 4), round(float(z), 4)]
+               for x, y, z in pts]
     data = {
         "nu": NU,
         "nv": NV,
-        "points": [[round(float(x), 4), round(float(y), 4), round(float(z), 4)]
-                   for x, y, z in pts],
+        "points": rounded,
         "eyes": [[round(float(x), 4), round(float(y), 4), round(float(z), 4)]
                  for x, y, z in eyes],
+        "triangles": build_triangles(),
     }
     (OUT / "hologram.json").write_text(json.dumps(data, separators=(",", ":")))
 
@@ -179,12 +194,63 @@ def write_preview(pts, edges):
     plt.close(fig)
 
 
+def write_solid_preview(pts, tris):
+    """Apercu de la tete pleine (ombrage Lambert) pour verification visuelle."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Polygon
+    from matplotlib.collections import PatchCollection
+
+    pts = rotate_y(pts, 0.62)
+    L = np.array([-0.4, 0.6, 0.7])
+    L = L / np.linalg.norm(L)
+
+    items = []
+    for a, b, c in tris:
+        p, q, r = pts[a], pts[b], pts[c]
+        n = np.cross(q - p, r - p)
+        norm = np.linalg.norm(n)
+        if norm == 0:
+            continue
+        n = n / norm
+        depth = (p[2] + q[2] + r[2]) / 3
+        inten = abs(float(np.dot(n, L)))
+        items.append((depth, [(p[0], -p[1]), (q[0], -q[1]), (r[0], -r[1])], inten))
+    items.sort(key=lambda it: it[0])
+    faces = [it[1] for it in items]
+    shades = [it[2] for it in items]
+
+    fig, ax = plt.subplots(figsize=(6, 6), dpi=100)
+    fig.patch.set_facecolor("#04060c")
+    ax.set_facecolor("#04060c")
+    patches = [Polygon(f, closed=True) for f in faces]
+    pc = PatchCollection(patches, match_original=False)
+    colors = []
+    for s in shades:
+        r = int(8 + 60 * s)
+        g = int(16 + 150 * s)
+        b = int(30 + 190 * s)
+        colors.append((r / 255, g / 255, b / 255, 0.96))
+    pc.set_facecolor(colors)
+    pc.set_edgecolor((0.35, 0.85, 1.0, 0.18))
+    pc.set_linewidth(0.4)
+    ax.add_collection(pc)
+    ax.set_xlim(-1.1, 1.1)
+    ax.set_ylim(-1.2, 1.2)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    fig.savefig(HERE / "preview_solid.png", facecolor="#04060c", bbox_inches="tight", pad_inches=0.1)
+    plt.close(fig)
+
+
 def main():
     pts, edges = build_mesh()
     write_json(pts)
     write_svg(pts, edges)
     write_preview(pts, edges)
-    print(f"points={len(pts)} edges={len(edges)}")
+    write_solid_preview(pts, build_triangles())
+    print(f"points={len(pts)} edges={len(edges)} triangles={len(build_triangles())}")
     print("json octets:", (OUT / 'hologram.json').stat().st_size)
     print("svg octets:", (OUT / 'avatar.svg').stat().st_size)
 
