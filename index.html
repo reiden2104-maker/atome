@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Prime — Chef de l'essaim</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" type="image/svg+xml" href="assets/avatar.svg">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <canvas id="holoCanvas" class="logo" width="52" height="52"></canvas>
+    <div class="title">
+      <h1>NEXUS PRIME</h1>
+      <p>Chef de l'essaim</p>
+    </div>
+    <button id="settingsToggle" class="ghost-btn" type="button">Réglages</button>
+  </header>
+  <section id="settings" class="settings hidden">
+    <div class="field">
+      <label for="apiKey">Clé API Mistral</label>
+      <div class="key-row">
+        <input id="apiKey" type="password" placeholder="Saisissez votre clé API" autocomplete="off">
+        <button id="saveKey" type="button">Enregistrer</button>
+      </div>
+      <p class="hint">La clé est conservée uniquement dans le stockage local de ce navigateur. Elle n'est jamais publiée sur GitHub.</p>
+    </div>
+    <div class="field">
+      <label for="model">Modèle</label>
+      <select id="model"></select>
+    </div>
+  </section>
+  <main id="chat" class="chat"></main>
+  <form id="composer" class="composer">
+    <textarea id="input" rows="1" placeholder="Écrivez votre message à Nexus Prime..."></textarea>
+    <button id="send" type="submit">Envoyer</button>
+  </form>
+</div>
+<script src="hologram.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

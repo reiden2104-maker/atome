@@ -1,6 +1,38 @@
+# Nexus Prime — Chef de l'essaim
+
+Assistant conversationnel statique fonctionnant directement dans le navigateur, alimenté par l'API Mistral. Aucun serveur requis : la page convient aussi bien à un ordinateur qu'à un téléphone.
+
+## Utilisation
+
+1. Ouvrez la page publiée via GitHub Pages.
+2. Cliquez sur « Réglages », saisissez votre clé API Mistral, puis « Enregistrer ».
+3. Choisissez le modèle souhaité.
+4. Rédigez votre message dans la zone de saisie et validez avec « Envoyer » ou la touche Entrée.
+
+## Visage holographique
+
+L'en-tête affiche un visage en maillage filaire animé, généré par un script Python. Voir la section « Regénérer le visage holographique » ci-dessous.
+
+## Activer GitHub Pages
+
+Dans les réglages du dépôt : « Pages » → « Deploy from a branch » → branche « main » → dossier « / (root) » → « Save ».
+
+L'application est alors disponible à l'adresse : https://reiden2104-maker.github.io/atome/
+
+## Confidentialité
+
+La clé API est stockée uniquement dans le stockage local du navigateur (localStorage). Elle n'est jamais écrite dans le code ni publiée dans ce dépôt.
+
+## Structure du projet
+
+- index.html : structure de la page
+- styles.css : mise en forme
+- app.js : logique de conversation et appel à l'API Mistral
+- hologram.js : animation du visage holographique dans l'en-tête
+- assets/hologram.json : maillage 3D du visage (généré par Python)
+- assets/avatar.svg : logo statique et avatar des messages (généré par Python)
+- tools/hologram.py : script Python générateur du maillage
 
 ## Regénérer le visage holographique
 
-Le maillage filaire du visage est généré par un script Python : exécutez `python tools/hologram.py` (NumPy et matplotlib requis). Le script produit `assets/hologram.json` (maillage animé dans l'en-tête de la page) et `assets/avatar.svg` (logo statique et avatar des messages).
-
----
+Le maillage filaire du visage est généré par un script Python : exécutez `python tools/hologram.py` (NumPy et matplotlib requis). Le script produit `assets/hologram.json` (maillage animé dans l'en-tête) et `assets/avatar.svg` (logo statique).
