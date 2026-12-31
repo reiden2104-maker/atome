@@ -4,9 +4,9 @@
   var API_URL = "https://api.mistral.ai/v1/chat/completions";
   var MODELS = ["mistral-small-latest", "mistral-medium-latest", "mistral-large-latest"];
   var DEFAULT_MODEL = "mistral-small-latest";
-  var SYSTEM_PROMPT = "Tu es Néa, une compagne holographique bienveillante, élégante et rigoureuse. Tu réponds en français, de manière claire, chaleureuse et structurée.";
-  var HISTORY_KEY = "nea_history";
-  var WELCOME = "Bonjour, je suis Néa. Parlons ensemble, je t'écoute.";
+  var SYSTEM_PROMPT = "Tu es Lucy Ai, une compagne holographique bienveillante, élégante et rigoureuse. Tu réponds en français, de manière claire, chaleureuse et structurée.";
+  var HISTORY_KEY = "lucy_history";
+  var WELCOME = "Bonjour, je suis Lucy Ai. Parlons ensemble, je t'écoute.";
 
   var chat = document.getElementById("chat");
   var composer = document.getElementById("composer");
@@ -19,6 +19,11 @@
   var settingsToggle = document.getElementById("settingsToggle");
   var newChatBtn = document.getElementById("newChat");
   var voiceToggle = document.getElementById("voiceToggle");
+
+  function old(key) { return localStorage.getItem(key); }
+  var API_KEY = "lucy_api_key";
+  var MODEL_KEY = "lucy_model";
+  var VOICE_KEY = "lucy_voice";
 
   var conversation = [{ role: "system", content: SYSTEM_PROMPT }];
 
@@ -33,7 +38,7 @@
 
   function loadHistory() {
     try {
-      var raw = localStorage.getItem(HISTORY_KEY);
+      var raw = localStorage.getItem(HISTORY_KEY) || old("nea_history") || old("nexus_history");
       if (!raw) { return null; }
       var arr = JSON.parse(raw);
       if (Array.isArray(arr) && arr.length > 1 && arr[0] && arr[0].role === "system") { return arr; }
@@ -59,26 +64,26 @@
     var opt = document.createElement("option");
     opt.value = m;
     opt.textContent = m;
-    if (m === (localStorage.getItem("nea_model") || DEFAULT_MODEL)) { opt.selected = true; }
+    if (m === (localStorage.getItem(MODEL_KEY) || old("nea_model") || old("nexus_model") || DEFAULT_MODEL)) { opt.selected = true; }
     modelSelect.appendChild(opt);
   });
 
   modelSelect.addEventListener("change", function () {
-    localStorage.setItem("nea_model", modelSelect.value);
+    localStorage.setItem(MODEL_KEY, modelSelect.value);
   });
 
-  apiKeyInput.value = localStorage.getItem("nea_api_key") || localStorage.getItem("nexus_api_key") || "";
-  voiceToggle.checked = localStorage.getItem("nea_voice") === "1" || localStorage.getItem("nexus_voice") === "1";
+  apiKeyInput.value = localStorage.getItem(API_KEY) || old("nea_api_key") || old("nexus_api_key") || "";
+  voiceToggle.checked = localStorage.getItem(VOICE_KEY) === "1" || old("nea_voice") === "1" || old("nexus_voice") === "1";
 
   voiceToggle.addEventListener("change", function () {
-    localStorage.setItem("nea_voice", voiceToggle.checked ? "1" : "0");
+    localStorage.setItem(VOICE_KEY, voiceToggle.checked ? "1" : "0");
     if (!voiceToggle.checked && "speechSynthesis" in window) { speechSynthesis.cancel(); window.NEXUS_HOLO_SPEAK = 0; }
   });
 
   saveKeyBtn.addEventListener("click", function () {
     var k = apiKeyInput.value.trim();
     if (k) {
-      localStorage.setItem("nea_api_key", k);
+      localStorage.setItem(API_KEY, k);
       flash(saveKeyBtn, "Clé enregistrée");
     }
   });
@@ -125,8 +130,8 @@
     var avatar = document.createElement("img");
     avatar.className = "avatar";
     avatar.src = "assets/avatar.svg";
-    avatar.alt = role === "assistant" ? "Néa" : "Vous";
-    if (role === "user") { avatar.classList.add("user-avatar"); avatar.removeAttribute("src"); avatar.textContent = "N"; }
+    avatar.alt = role === "assistant" ? "Lucy Ai" : "Vous";
+    if (role === "user") { avatar.classList.add("user-avatar"); avatar.removeAttribute("src"); avatar.textContent = "L"; }
     var bubble = document.createElement("div");
     bubble.className = "bubble";
     bubble.innerHTML = role === "assistant" ? formatText(content) : escapeHtml(content).replace(/\n/g, "<br>");
@@ -170,7 +175,7 @@
     e.preventDefault();
     var text = input.value.trim();
     if (!text) { return; }
-    var key = apiKeyInput.value.trim() || localStorage.getItem("nea_api_key") || localStorage.getItem("nexus_api_key") || "";
+    var key = apiKeyInput.value.trim() || localStorage.getItem(API_KEY) || old("nea_api_key") || old("nexus_api_key") || "";
     if (!key) {
       showError("Enregistre d'abord ta clé API Mistral dans les réglages.");
       settings.classList.remove("hidden");
