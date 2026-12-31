@@ -27,7 +27,7 @@
         ? [conversation[0]].concat(conversation.slice(-51))
         : conversation;
       localStorage.setItem(HISTORY_KEY, JSON.stringify(trimmed));
-    } catch (e) { /* stockage indisponible : on ignore */ }
+    } catch (e) { }
   }
 
   function loadHistory() {
@@ -36,7 +36,7 @@
       if (!raw) { return null; }
       var arr = JSON.parse(raw);
       if (Array.isArray(arr) && arr.length > 1 && arr[0] && arr[0].role === "system") { return arr; }
-    } catch (e) { /* historique illisible : on repart à zéro */ }
+    } catch (e) { }
     return null;
   }
 
@@ -72,6 +72,8 @@
     try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
     addMessage("assistant", WELCOME);
     saveHistory();
+    window.NEXUS_HOLO_ACTIVITY = 1;
+    setTimeout(function () { window.NEXUS_HOLO_ACTIVITY = 0; }, 900);
     input.focus();
   });
 
@@ -158,6 +160,7 @@
     conversation.push({ role: "user", content: text });
     saveHistory();
     addTyping();
+    window.NEXUS_HOLO_ACTIVITY = 1;
     sendBtn.disabled = true;
 
     fetch(API_URL, {
@@ -192,6 +195,7 @@
       })
       .finally(function () {
         sendBtn.disabled = false;
+        window.NEXUS_HOLO_ACTIVITY = 0;
         input.focus();
       });
   });

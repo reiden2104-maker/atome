@@ -9,13 +9,13 @@ Assistant conversationnel statique fonctionnant directement dans le navigateur, 
 3. Choisissez le modèle souhaité.
 4. Rédigez votre message dans la zone de saisie et validez avec « Envoyer » ou la touche Entrée.
 
+## Holo-cam
+
+Une grande tête holographique en maillage filaire, générée par Python, est affichée dans un cadre façon caméra. Elle tourne lentement au repos, cligne des yeux, et s'illumine en tournant plus vite pendant que le modèle génère sa réponse.
+
 ## Historique des conversations
 
 La conversation est enregistrée dans le navigateur (localStorage) et restaurée automatiquement à la réouverture de la page. Le bouton « Nouvelle conversation » réinitialise l'historique. Les 50 derniers messages sont conservés.
-
-## Visage holographique
-
-L'en-tête affiche un visage en maillage filaire animé, généré par un script Python. Voir la section « Regénérer le visage holographique » ci-dessous.
 
 ## Activer GitHub Pages
 
@@ -30,13 +30,13 @@ La clé API et l'historique des conversations sont stockés uniquement dans le s
 ## Structure du projet
 
 - index.html : structure de la page
-- styles.css : mise en forme
-- app.js : logique de conversation, appel à l'API Mistral et historique local
-- hologram.js : animation du visage holographique dans l'en-tête
+- styles.css : mise en forme (dont le cadre holo-cam)
+- app.js : logique de conversation, appel à l'API Mistral, historique local et réaction de la holo-cam
+- hologram.js : animation du visage holographique (petit logo et grande holo-cam)
 - assets/hologram.json : maillage 3D du visage (généré par Python)
 - assets/avatar.svg : logo statique et avatar des messages (généré par Python)
 - tools/hologram.py : script Python générateur du maillage
 
 ## Regénérer le visage holographique
 
-Le maillage filaire du visage est généré par un script Python : exécutez `python tools/hologram.py` (NumPy et matplotlib requis). Le script produit `assets/hologram.json` (maillage animé dans l'en-tête) et `assets/avatar.svg` (logo statique).
+Le maillage filaire du visage est généré par un script Python : exécutez `python tools/hologram.py` (NumPy et matplotlib requis). Le script produit `assets/hologram.json` (maillage animé) et `assets/avatar.svg` (logo statique).
